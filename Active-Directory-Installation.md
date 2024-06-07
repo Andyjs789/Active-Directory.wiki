@@ -1,4 +1,4 @@
-*Active Directory Install* 
+*Active Directory Install*  
 
 **PowerShell**
 - Install-WindowsFeature AD-Domain-Services
@@ -17,3 +17,10 @@ If you want to perform an unattended install; DCPromo/Unattend: <path>
     - At the very last screen of the Active Directory installation Wizard, click view script.
       - This will give you a PowerShell script of all the installations you've accepted.
         - Save that script, go to your place of work, then run it specifying where the script was saved, it would automate the installation with no way of administrative errors. 
+
+*Active Directory Installation Demo*  
+
+The password that was set when the installation completes is the same password you're logging into the windows with. 
+
+- Open server manager through the start menu
+  - ![image](https://github.com/Andyjs789/Active-Directory/assets/123623728/0c309290-2fd7-46ba-81c2-c5f1bf95cb72)
