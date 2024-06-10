@@ -45,21 +45,31 @@ There WILL be a notification that will tell you to promote after completing abov
 
 **Active Directory Domain Services Configuration Wizard** 
 - **Deployment Configuration** 
-  - *Add a domain controller
+  - **Add a domain controller**
     - This will add a replica of an existing domain controller into an existing domain. 
       - EX: Opening a new location and wanting a domain controller in that location
-  - *Add a new domain to an existing forest* 
+  - **Add a new domain to an existing forest** 
     - To create a child domain or a new domain tree in the existing forest. 
-  - *Add a new forest*
+  - **Add a new forest**
     - Starting from scratch
     - Also the option you want to select for creating a new Domain Controller. 
 - **Domain Controller Options** 
-  - *Forest Function Level* 
+  - **Forest Function Level** 
     - Your Forest Function level has to be the oldest OS that you run on a domain controller. 
       - You have options such as 2008, 2012, etc.. If you choose 2012; any domain that is added later **MUST** be 2012 or a newer operating system.  
       - This **ONLY** affects domain controllers. But they cannot run an OS older than what you select here.
-  - *Domain Function Level* 
+  - **Domain Function Level** 
     - This cannot be lower than the Forest Function Level 
   - **Directory Services Restore Mode (DSRM)** 
     - This is to restore Active Directory. This password is unique to every domain controller. 
+  - **Additional Options** 
+    - The netBIOS name is the Domain Name without the extension. 
+  - **Paths**
+    - They all default to C:
+
+At the end preview, there is a button that shows the script. 
+To copy and use the script would automatically install AD with the same options as selected. 
+
+## Verifying Installation of AD  
+
 
