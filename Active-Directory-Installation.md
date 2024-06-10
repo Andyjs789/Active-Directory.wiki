@@ -72,4 +72,52 @@ To copy and use the script would automatically install AD with the same options 
 
 ## Verifying Installation of AD  
 
+When entering the password after the reboot of completing Active Directory; it will be the same password as was used in the installation process of the OS. 
+- When building the Domain Controller in the forest, it takes the local account and password from the installation and elevates it to Enterprise Admin; this is why the password is from the installation of the OS. 
+
+To verify that the installation was successful: 
+- Check that the tools open properly under the tabs. 
+  - **AD Users and Computers** is the most common
+    - Daily administrations take place 
+      - Make sure to see your server/name
+    - **Event Viewer** 
+      - Look for *Directory Service* under the *Applications and Services Logs* 
+        - This is the log for Active Directory itself.
+          - Just make sure no errors show up. 
+>NOTE: DNS is automatically installed during the installation of AD. Therefore, warnings and logs that state that DNS cannot be reached are of no concern because it is now made and installed. 
+
+  - **DNS** tool 
+    - Click your Domain, then click *Forward Lookup Zones* 
+      - **_msdcs** This is Microsoft Domain Controller Services.
+        - This is always a constant. 
+        - _msdcs > DC > _TCP > this will have kerberos and ldap; **Service Location Records** or **SRV.**  
+          - In every domain controller. Make sure these files exist. 
+
+We can also browse ourselves. 
+- Going into 'run' we will type in \\(domain w/o extension)-DC1
+  - Shows NETLOGON and SYSVOL
+    - **NETLOGON:** Authenticates when users try to log in. 
+    - **SYSVOL:** This contains all policies and scripts of the AD. 
+
+## Installing Active Directory using PowerShell  
+
+>NOTE: Hitting Tab completes commands. 
+
+Command: 
+- **Install-WindowsFeature ad-domain-services** 
+  - Installs AD role. 
+  - The role will be installed but the machine is not yet a domain controller. 
+- **Get-WindowsFeatures** 
+  - It will show every role that is installed. 
+  - It will either say Installed or Available.
+    - If it's available then it means the files are on the disk so you don't have to have a DVD to download. 
+- **Install-ADDSDOMAIN**
+  - Creates a new Active Directory Domain
+- **Install-ADDSDomainController -DomainName rts.local (domain) -SiteName default-first-site-name (Auto created) -installDNS** 
+  - Promotes the server to become a Domain Controller and installs an additional Domain Controller into your local domain. 
+  - If you didn't add a sitename; because that site is created when first installing AD, it will automatically default to that site. 
+  - It will ask you for a Safe mode Admin Password
+    - It is the same idea of how this is the password that is unique on every domain controller and is necessary when force logging in with a restoration process.  
+
+
 
