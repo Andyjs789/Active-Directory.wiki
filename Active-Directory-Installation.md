@@ -24,3 +24,6 @@ The password that was set when the installation completes is the same password y
 
 - Open server manager through the start menu
   - ![image](https://github.com/Andyjs789/Active-Directory/assets/123623728/0c309290-2fd7-46ba-81c2-c5f1bf95cb72)
+- Go to *Local Server* 
+  - If you want to change the name of the computer name, you can just click the name and change it. 
+>**Domain Controllers cannot have a Dynamically assigned IP addresses, so you cannot have it from a DHCP Server** 
