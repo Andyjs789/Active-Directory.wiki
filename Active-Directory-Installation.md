@@ -18,7 +18,7 @@ If you want to perform an unattended install; DCPromo/Unattend: <path>
       - This will give you a PowerShell script of all the installations you've accepted.
         - Save that script, go to your place of work, then run it specifying where the script was saved, it would automate the installation with no way of administrative errors. 
 
-## Active Directory Installation Demo  
+# Active Directory Installation Demo  
 
 The password that was set when the installation completes is the same password you're logging into the windows with. 
 
