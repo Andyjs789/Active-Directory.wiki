@@ -117,7 +117,57 @@ Command:
   - Promotes the server to become a Domain Controller and installs an additional Domain Controller into your local domain. 
   - If you didn't add a sitename; because that site is created when first installing AD, it will automatically default to that site. 
   - It will ask you for a Safe mode Admin Password
-    - It is the same idea of how this is the password that is unique on every domain controller and is necessary when force logging in with a restoration process.  
+    - It is the same of how this is the password that is unique on every domain controller and is necessary when force logging in with a restoration process.  
 
+After entering all the commands (except ADDSDOMAIN) this will install the domain controller into the local domain. 
 
+## Installing Active Directory Admin Tools using PowerShell  
 
+Command: (RSAT= Remote Server Administration Tools) 
+- **get-windowsfeature -name rsat (domain w/o extension)** 
+  - This only states that Remote Server Administration Tools has not been install but no other piece of information
+- **get-windowsfeature -name rsat* (domain w/o extension)** 
+  - This gives me the expanded list of the tools
+  - The "*" unpacks a sequence or collection into positional arguments. 
+- **Install-windowsfeature rsat-role-tools** 
+  - Installs the tools for AD
+  - Check with the rsat* to check if the necessary tools are installed. 
+    - AD DS and AD LDS Tools and other AD tools around it. 
+
+## Active Directory Tools  
+
+**Active Directory Users and Computers (ADUC)**
+- Allows us to manage user accounts, computer accounts, organizational units, groups, etc..
+**Active Directory Administrative Center (ADAC)**
+- Shares a lot of the same characteristics with ADUC; the only difference is that ADAC is that it's rooted in PowerShell. If you were to make a user account with ADAC, you would be able to see the syntax in PowerShell of that user. 
+**Active Directory Module for Windows PowerShell** 
+- Just a module that lets us run PowerShell commands. Allowing me to fully manage users, groups and even deploy additional domain controllers. 
+**Active Directory Sites and Services** 
+- Lets us manage replications between Active Directory Sites and Domain Controllers. 
+  - A *site* is a physical location. Allowing me to manage and schedule services that won't interfere with things such as replicating it during the busiest time of the company. 
+**Active Directory domains and Trusts**
+- Allows us to make a trust relationship with an external domain or an external forest. 
+  - If we combined companies, we would need to make a trust so that we would be able to access the information necessary in between both directories. 
+**Active Directory Schema** 
+- Use to view and modify the schema itself. 
+  - The only time this is normally modified is if we were going to install an application that is Active Directory aware and will create new attributes and new object classes in the schema. 
+
+## Understanding the Schema  
+
+**Schema** 
+- Defines the objects you can create and defines attributes/properties. 
+  - Can create User accounts, Computer accounts, groups, etc.. because they are already defined in the Schema. 
+  - Attributes and properties being telephone numbers, address, name, etc... 
+
+## Schema Access  
+
+Go to run and type in "mmc" 
+- This is where the Schema will show up
+  - Without running the DLL file, the schema will not show up in *add/remove Snap-in*
+    - To register you put in run
+      - regsvr32 schmmgmt.dll 
+  - As the fourth option, there will be Active Directory Schema
+    - Adding it, now we can see the classes nodes and the attributes nodes. 
+      - Classes contain all the objects 
+  >- Clicking users > properties > attributes shows you attributes such as account expires, department, or address, this is where they are defined. 
+  - dkjsahflsdafhsjd 
