@@ -32,7 +32,19 @@ To make this into a domain, there is one prerequisites.
   - You must have a valid IP configuration for your computer to be joined to the domain. 
     - An automatic IP address will most likely be obtained by the client so this should normally not be an issue. 
 > If the client cannot join the computer to the domain and fails to authenticate. The #1 reason would be an incorrect IP configuration. 
-dshkjafhjkdls a 
+
+Systems Properties > Change Settings > Change > Domain button click and rename > Authentication > Accepted into Domain > Reboot when prompted 
+
+This should have allowed the client to get into the domain. 
+
+To check if he is in just in case: 
+- Command Prompt
+  - Make sure that the clients name is there after users. 
+  - Then type in *whoami* and the domain then the users name to solidify that they are a member of the domain. 
+- Go to Active Directory Users and Computers > Users
+  - Make sure that the users name is in the file.  
+- Active Directory Users and Computers > Computers 
+  - It will show that another computer has been added to the domain, on top of that, the name of the computer should be the same as the user's computer name. 
 
 
 
