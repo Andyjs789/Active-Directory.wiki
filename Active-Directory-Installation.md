@@ -1,5 +1,4 @@
-# Active Directory Install  
-## AD Install  
+# AD Install  
 
 **PowerShell**
 - Install-WindowsFeature AD-Domain-Services
@@ -38,7 +37,7 @@ The password that was set when the installation completes is the same password y
   - Within *Server Roles,* the role we need to install to make a domain controller is **Active Directory Domain Services**  
   - **AD DS** Is just informative, no configuration changes.
 
-## Domain Controller Promotion  
+# Domain Controller Promotion  
 
 Doing everything above does not make it into a Domain Controller as you have to promote it. 
 There WILL be a notification that will tell you to promote after completing above. 
@@ -70,7 +69,7 @@ There WILL be a notification that will tell you to promote after completing abov
 At the end preview, there is a button that shows the script. 
 To copy and use the script would automatically install AD with the same options as selected. 
 
-## Verifying Installation of AD  
+# Verifying Installation of AD  
 
 When entering the password after the reboot of completing Active Directory; it will be the same password as was used in the installation process of the OS. 
 - When building the Domain Controller in the forest, it takes the local account and password from the installation and elevates it to Enterprise Admin; this is why the password is from the installation of the OS. 
@@ -99,7 +98,7 @@ We can also browse ourselves.
     - **NETLOGON:** Authenticates when users try to log in. 
     - **SYSVOL:** This contains all policies and scripts of the AD. 
 
-## Installing Active Directory using PowerShell  
+# Installing Active Directory using PowerShell  
 
 >NOTE: Hitting Tab completes commands. 
 
@@ -121,7 +120,7 @@ Command:
 
 After entering all the commands (except ADDSDOMAIN) this will install the domain controller into the local domain. 
 
-## Installing Active Directory Admin Tools using PowerShell  
+# Installing Active Directory Admin Tools using PowerShell  
 
 Command: (RSAT= Remote Server Administration Tools) 
 - **get-windowsfeature -name rsat (domain w/o extension)** 
@@ -152,7 +151,7 @@ Command: (RSAT= Remote Server Administration Tools)
 - Use to view and modify the schema itself. 
   - The only time this is normally modified is if we were going to install an application that is Active Directory aware and will create new attributes and new object classes in the schema. 
 
-## Understanding the Schema  
+# Understanding the Schema  
 
 **Schema** 
 - Defines the objects you can create and defines attributes/properties. 
@@ -179,7 +178,7 @@ Go to run and type in "mmc"
       - **FSMO** stands for **Flexible Single Master Operations, commonly known as an operations masters. 
     - This command will give us a full list of the operation masters. 
  
-## Global Catalog  
+# Global Catalog  
 
 The Global Catalog stores a partial list of attributes for domains in the forest. It also supports queries for resources in other domains in the forest. 
 - Your domain controller is only aware of objects that reside in your domain.
