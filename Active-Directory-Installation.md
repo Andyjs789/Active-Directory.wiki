@@ -185,7 +185,14 @@ The Global Catalog stores a partial list of attributes for domains in the forest
 - Your domain controller is only aware of objects that reside in your domain.
   - Users groups.
   - Computer Accounts.
-  -If you were to query for a resource in another domain your domain controller could not locate that resource.
+  - If you were to query for a resource in another domain your domain controller could not locate that resource.
 
-
+While having AD already installed: 
+- Server Manager > Active Directory Sites and Services > Expand Sites > Default-First-Site-Name > Servers 
+  - It will show you the current domain controller
+  - Expanding the Domain Controller > NTDS Settings > Right-Click Properties > Global Catalog 
+    - If this option was already chosen during the installation than this will automatically be checked off. 
+    - If this option is NOT checked, you will always have the option to turn it on. 
+      - When you select to make a domain controller a global catalog, it then reaches out to every domain in the forest and says, 'Give me a partial list of your attributes and give me a list of your user accounts, computer accounts and many other objects.'
+      -So that could trigger quite a bit of replication if you are in a larger environment. So normally something you would want to enable or disable during non-working hours, but the entire enabling disabling is just that check mark.
 
