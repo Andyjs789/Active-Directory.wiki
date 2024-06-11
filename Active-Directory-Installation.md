@@ -170,4 +170,22 @@ Go to run and type in "mmc"
     - Adding it, now we can see the classes nodes and the attributes nodes. 
       - Classes contain all the objects 
   >- Clicking users > properties > attributes shows you attributes such as account expires, department, or address, this is where they are defined. 
-  - dkjsahflsdafhsjd 
+- It's rare to utilize Schema to change or add attributes as most things are automatically set, doesn't need changing, or has regulations from other programs. 
+  - Changes such as: The checkbox to replicate the attribute to the Global Catalog. 
+- Right clicking the Active Directory folder, there is an option for Operations Master
+  - This can show you who owns the Schema master
+  - Another way to find out who the Schema master is
+    - Go to the Command Prompt: netdom query fsmo
+      - **FSMO** stands for **Flexible Single Master Operations, commonly known as an operations masters. 
+    - This command will give us a full list of the operation masters. 
+ 
+## Global Catalog  
+
+The Global Catalog stores a partial list of attributes for domains in the forest. It also supports queries for resources in other domains in the forest. 
+- Your domain controller is only aware of objects that reside in your domain.
+  - Users groups.
+  - Computer Accounts.
+  -If you were to query for a resource in another domain your domain controller could not locate that resource.
+
+
+
