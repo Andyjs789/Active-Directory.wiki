@@ -1,5 +1,6 @@
 # Managing User Accounts  
 
+
 In Active Directory Users and Computers, you can manage and add new users. 
 - Add to a specific group
 - Disable accounts
@@ -11,14 +12,31 @@ In Active Directory Users and Computers, you can manage and add new users.
 
 ###  Tools: 
 - **Active Directory Administrative Center**  
-  - 
-
-
-
+  - There is normally a lot of overlap with this tool and the *AD Users and Computers* where you can add and modify members here to the same results. 
+    - One of the main differences when adding a member is the layout. There is a lot more information shown here that would normally be the properties of the user. 
+  - A **HUGE** difference here is that when modifications are made, you can click the arrow expansion tool near the bottom in the users container and it will show every modification that has been done with a time stamp in PowerShell history way.
 
 
 # Managing Computer Accounts  
 
+In AD, computer accounts are required for the computer to authenticate to the domain. When the computer starts up, the computer contacts a domain controller and performs authentication very similar to user level authentication. 
+The computer account itself has a password with a domain controller; only if that is successful can a user then authenticate from the computer with their username and password. 
+The computers themselves show up in the computers container under AD Users and Computers. 
+
+**Resetting Computer** 
+- This will severe the connection from the physical computer and the object in AD. Once it's reset, all that needs to be done is the computer needs to be rejoined with the domain again. 
+  - This is a necessary routine for those who have expired passwords passing the allotted time the password is still authentic. 
+
+- When joining a computer to the domain, the only thing that you have to make sure of is the IP address.
+  - Command Prompt (cmd) > ipconfig /all 
+    - Under 'Ethernet Adapter Ethernet' you will see your IP address (IPv4), DNS, DHCP and a lot more. 
+  - Control Panel > System and Sec > System > Change Settings > Change > Select Domain and type in Domain name. 
+
+Having new computers not go automatically into the computer container, but a newly created one. 
+- Command Prompt > Redircmp "OU=New computers, DC=RTS, DC=Local" (Redirect Computer) 
+  - OU = Organizational Unit
+  - DC = Domain Component 
+    - Each part of your domain name is a separate component which is why RTS and Local are separated. 
 
 
 # Managing Groups Types and Scopes  
