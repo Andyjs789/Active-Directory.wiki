@@ -41,9 +41,19 @@ Having new computers not go automatically into the computer container, but a new
 
 # Managing Groups Types and Scopes  
 
+**Group Types** 
+- Distribution: Used for mass email, literally its only purpose.  
+  - When a distribution group is created, it doesn't create a SSID so there is no way to utilize it. 
+  - Normally you would not use distribution unless you're using Microsoft Exchange or 
+- Secure: Assign permissions. 
+  - When choosing the security button option when creating a group,                                                                                    
+
+- Domain Local Goup:
+- Global Scope:
+- GlobL Group: 
 
 
-# Active Directory Containers  
+# Active Directory Ls  
 
 
 
