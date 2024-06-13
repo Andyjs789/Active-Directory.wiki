@@ -103,5 +103,32 @@ Two types of Containers:
 >**Active Directory users and computers containers are defined by a folder icon that is blank inside, while Organizational Units have a book icon in the center of that folder.**
 >**When you promote the server to domain controller, its account is placed in this OU. The Default Domain Controller Policy is linked to this OU.** 
 
+
 # Creating and Managing OUs 
+
+Server Manager > AD Users and Computers > Click on the folder with the box in it on the menu bar on top 
+OR
+Server Manager > AD Users and Computers > Right click and hit OU
+- There will be a checkbox for accidental deletion automatically checked. If you want to delete this, you must go back in and uncheck the box. 
+  - To do this, view > advanced features > right click OU > properties > Object > Uncheck box
+    - Without going through the advanced features, the properties options won't have the checkbox. 
+
+You can create child OU into the OU you already created. These child OU's can have independent policies. 
+
+EX: 'Boston' POU (Parent) > 'Desktop' COU (Child OU) > 'Laptops' (COU)  
+Created a new group within Boston called HelpDesk. 
+- Giving permissions for group Helpdesk to be able to reset passwords. 
+  - Right Click on Boston > Delegate Control > Add Helpdesk > Choose your delegations > 
+    - There is a Create a custom task radio button: This could be useful because one of the delegations is to create and delete users. But if you wanted to just delegate the power to only create and not delete than a custom delegation would be ideal. 
+
+EX: Entering into an Active Directory that has already place delegations. 
+- If you go into 'Boston' and see properties, you will again not see anything that was delegated, so, we do what we did last time first. 
+  - View > Advanced Features > Right click Boston properties > Security > Choose which group you want to look into > Scroll down to see if they have Special permissions checked > hit advanced on the bottom 
+    - This will show you all the delegations. 
+If you want to restart and start clean, there is the restore default button as well. 
+
+
+Command: 
+- **DSACLS /?** 
+  - This will give you delegations that you could input through commands. 
 
