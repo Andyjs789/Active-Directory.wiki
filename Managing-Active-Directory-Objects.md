@@ -69,12 +69,39 @@ When creating a group, these are the 3 scopes to choose from:
 >NOTE: Remember the phrase: **Domain Local Resources**
 >  - Wherever the resource is, has to be a domain local group. 
 >  - All the users that **REQUIRE** access will blindly be *Global Groups*. 
+>  - User accounts > into Global group > added to Domain Local > Permissions to Domain Local 
 
 - Universal: 
-  - 
+  - Can assign permissions to forest resources and can contain forest members. 
+    - The down side is that it is larger than a single Active Directory. 
+      - This group cannot be stored in Active Directory Domain Services, instead the membership is in a global catalog.
+        - This means that every time the user authenticates, a global catalog has to be queried. 
+  - The only domain controller that is required to be a global catalog is the first domain controller in the forest. 
+    - All other domain controllers being a global catalog is optional. 
+      - It's because the more global catalogs that are made the replication that needs to happen. 
+        - One change to a name or address and the replication has to go to every global catalog. 
+          - Essentially a forest level replication. 
+![image](https://github.com/Andyjs789/Active-Directory/assets/123623728/383d9ad1-99ad-4e8a-ae5f-f5a76895aa14)
+- In this example: 
+  - We see that Chicago is the only domain controller with a global catalog while a user is trying to connect through SF. 
+  - The user wouldn't know if they are a member. When they try to authenticate, the domain controller in SF knows that they employ universal groups, SF needs to query Chicago. 
+  - If there is any kind of failures along the way to ask for authentication, the authentication process will fail. 
+>: If the authentication fails, but log in is still accepted; that is a huge problem where they are gaining access into resources that have been explicitly denied too. 
 
-# Active Directory    
 
+# Active Directory Containers    
 
+Active Directory Containers gives us a way to organize Active Directory Domain Structure. 
+Two types of Containers:
+- **Container**
+  - Containers by name cannot have group policy objects linked directly to them. 
+  - They are made by default and cannot be deleted
+  - They also serve as the default location for newly created objects, primarily user accounts and computer
+- **Organizational Unit (OU)** 
+  - Can have group policy objects linked to think and organization units allow for administrative delegations. 
+
+>**Active Directory users and computers containers are defined by a folder icon that is blank inside, while Organizational Units have a book icon in the center of that folder.**
+>**When you promote the server to domain controller, its account is placed in this OU. The Default Domain Controller Policy is linked to this OU.** 
 
 # Creating and Managing OUs 
+
