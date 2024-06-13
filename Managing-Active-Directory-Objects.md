@@ -48,12 +48,32 @@ Having new computers not go automatically into the computer container, but a new
 - Secure: Assign permissions. 
   - When choosing the security button option when creating a group,                                                                                    
 
-- Domain Local Goup:
-- Global Scope:
-- GlobL Group: 
+When creating a group, these are the 3 scopes to choose from: 
+- Domain Local: 
+  - Can be assigned to Domain Resources
+    - Can only be assigned permissions to shared folders or other resources in the same domain the group is create in. 
+    - Members of this group can come from anywhere in the forest
+- Global: 
+  - Can only contain Domain members
+    - The global group can be assigned permissions to forest resources
 
+![image](https://github.com/Andyjs789/Active-Directory/assets/123623728/4e0ed316-a767-440a-8586-5f903991f8ce)
+- In this picture: 
+  - LanTek.Com wants to share with some of the SA.RTS.Local users. 
+  - Creates a domain local group with LanTek. 
+    - This now means that this group can share its resources within the domain. 
+  - Creates a Global group with the SA.RTS.Local.
+    - This can only be done with groups within the domain which it is, and now allows it access Forest resources. 
+  - After creating both of these, we will make the *Global Group* a member of the *Domain Local Group*
+    - This is possible because the requirement for *Domain Local* is that any member within the forest can be given permission to join. Now the read permissions that the *Domain Local* has, now is also applied to the *Global Group.* 
+>NOTE: Remember the phrase: **Domain Local Resources**
+>  - Wherever the resource is, has to be a domain local group. 
+>  - All the users that **REQUIRE** access will blindly be *Global Groups*. 
 
-# Active Directory Ls  
+- Universal: 
+  - 
+
+# Active Directory    
 
 
 
