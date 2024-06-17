@@ -39,6 +39,19 @@ Finding and Changing:
   - The change button will be open when you select operations master. 
 
 **Schema Master** 
-- Run > MMC > File > Add/remove snap-in > 
+- Run > MMC > File > Add/remove snap-in > Select AD Schema > Ok > Right Click Schema > Operations Master 
   - To get the schema into the console, run the DLL file: regsvr32schmmgmt.dll 
     - To remove: regsvr32 /u schmmgmt.dll (unregister) 
+
+If the Schema or the PDC were to fail, the transfer to pass control would fail, the next step would be to seize the role. 
+**Siezing roles**
+- CMD > *ntdsutil* > *activate instance ntds* > *roles* > *help* but without help, this is where you enter commands to seize roles 
+  - *ntdsutil* 
+    - A command line tool for managing Active Directory 
+  - *activate instance ntds*
+    - Binds the ntds utility to your AD database. 
+  - *roles* 
+    - Manage NTDS role owner tokens
+    - Lauches into FSMO maintenance 
+  - **Flexible Single Master Operations (FSMO)** 
+    - Often used to describe operations masters. 
