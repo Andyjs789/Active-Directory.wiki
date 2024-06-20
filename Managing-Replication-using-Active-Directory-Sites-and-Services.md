@@ -44,5 +44,7 @@ Creating a new site link:
 - Right Click on IP into New Site Link
   - When completed, check the new site link and check properties. 
   - If both sites are correctly sited in the right box, then that means, the domain controller in both can replicate to each other. 
-Cost 
-- Default is 100; The only purpose is to pay cash and de
+Cost:
+- Default is 100; The only purpose of the cost is to determine a path if more than one route exists. 
+When diverting off links, they cost more. To be more efficient, check the price, the speed and the traffic. 
+
