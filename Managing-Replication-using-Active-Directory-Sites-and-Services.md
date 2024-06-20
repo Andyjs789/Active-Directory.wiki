@@ -45,6 +45,15 @@ Creating a new site link:
   - When completed, check the new site link and check properties. 
   - If both sites are correctly sited in the right box, then that means, the domain controller in both can replicate to each other. 
 Cost:
-- Default is 100; The only purpose of the cost is to determine a path if more than one route exists. 
-When diverting off links, they cost more. To be more efficient, check the price, the speed and the traffic. 
+- Default is 100; The only purpose of the cost is to determine a path if more than one route exists. The route taken will always be the one with the lowest cost to get the job done. The cost is only relevant if there is another higher cost option due to an emergency backdoor or loop. 
 
+**Hub and Spoke** 
+- When everything from branch offices replicate to one domain controller and all the replicates come from the same location to the others. 
+  - EX: Use the picture at the top of the page with Seattle, Phoenix, Dallas, and Washington. As you can see by the lines, all replications go to Washington and all the replicates come out of Washington to where it needs to go.
+  - If Washington stops being able to communicate (blackout, blizzard, etc.) then replication would fail because all the cities replicate to and come from Washington. 
+    - A solution would be if Seattle and Phoenix made a site link, this cost would be at 300. The reason is because the lowest cost would be to go from Seattle to Washington to Phoenix (200) instead of Seattle to Phoenix (300). This would make it so that the preferred and best cost is to go through Washington, but if Washington was unable to communicate there would still be another route to take so not all replication is left impossible. 
+  - The COST is ONLY IMPORTANT for a loop like situation like the one above, if not, the cost can stay the same. 
+
+**Bridgehead** 
+- Sends the replication across and receives it when it comes back from the other side. Every site has one; in the picture above, you can see each site having two sites. Making it so that when a new user is created in a city that it replicates so that both will have the information. In this case, there would be no reason for both to send the replication creating duplicates, therefore the *bridgehead* is the chosen one site that will send and receive the data. 
+![image](https://github.com/Andyjs789/Active-Directory/assets/123623728/7e498662-843e-4efb-9059-e066f029f089)
