@@ -57,3 +57,12 @@ Cost:
 **Bridgehead** 
 - Sends the replication across and receives it when it comes back from the other side. Every site has one; in the picture above, you can see each site having two sites. Making it so that when a new user is created in a city that it replicates so that both will have the information. In this case, there would be no reason for both to send the replication creating duplicates, therefore the *bridgehead* is the chosen one site that will send and receive the data. 
 ![image](https://github.com/Andyjs789/Active-Directory/assets/123623728/7e498662-843e-4efb-9059-e066f029f089)
+
+**Bridgehead in Interface** 
+AD Sites and Services > Servers (drop down from one of the sites) > Properties > Choose between IP and SMTP and hit add 
+When creating a site this is automatically done for you. But this is an option if you wanted to select the machine that does all replication. 
+
+The primary benefits of sites were to allow for service localization. 
+- This is so that you can always use resources in your same site and to allow us to schedule replication. 
+All changes made with sites, subnets, which domain controllers are in, which site is all automatically reflected in DNS. 
+> If you were troubleshooting replication issues, log on issues, DNS would be the one to check. 
